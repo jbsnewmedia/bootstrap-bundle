@@ -281,7 +281,6 @@ class CompileCommandTest extends TestCase
         $command = new CompileCommand($kernel);
 
         $method = new \ReflectionMethod($command, 'makePathRelative');
-        $method->setAccessible(true);
 
         $result = $method->invoke($command, '/some/other/path');
         $this->assertSame('/some/other/path', $result);

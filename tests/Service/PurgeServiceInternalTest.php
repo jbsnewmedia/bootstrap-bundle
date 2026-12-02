@@ -14,7 +14,6 @@ class PurgeServiceInternalTest extends TestCase
         $svc = new PurgeService();
         $ref = new \ReflectionClass($svc);
         $m = $ref->getMethod('isScannableFile');
-        $m->setAccessible(true);
         $this->assertTrue($m->invoke($svc, '/tmp/a.twig'));
         $this->assertTrue($m->invoke($svc, '/tmp/a.html'));
         $this->assertFalse($m->invoke($svc, '/tmp/a.txt'));
@@ -25,7 +24,6 @@ class PurgeServiceInternalTest extends TestCase
         $svc = new PurgeService();
         $ref = new \ReflectionClass($svc);
         $m = $ref->getMethod('normalizeSelectors');
-        $m->setAccessible(true);
 
         $out = $m->invoke($svc, ['.a', '#id', 'div', '[data-bs-theme=dark]', ':root', ' invalid ', '1bad', '.bad name']);
         $this->assertContains('.a', $out);
@@ -41,7 +39,6 @@ class PurgeServiceInternalTest extends TestCase
         $svc = new PurgeService();
         $ref = new \ReflectionClass($svc);
         $m = $ref->getMethod('extractSelectors');
-        $m->setAccessible(true);
 
         $content = <<<'TXT'
         {# twig comment #}
@@ -71,7 +68,6 @@ class PurgeServiceInternalTest extends TestCase
         $svc = new PurgeService();
         $ref = new \ReflectionClass($svc);
         $m = $ref->getMethod('extractSelectors');
-        $m->setAccessible(true);
 
         $content = 'classList.toggle("toggle-class")';
         $selectors = $m->invoke($svc, $content);
@@ -83,7 +79,6 @@ class PurgeServiceInternalTest extends TestCase
         $svc = new PurgeService();
         $ref = new \ReflectionClass($svc);
         $m = $ref->getMethod('normalizeSelectors');
-        $m->setAccessible(true);
 
         // Empty string, invalid first char
         $out = $m->invoke($svc, ['', '  ', '1abc', '!!!']);
@@ -94,7 +89,6 @@ class PurgeServiceInternalTest extends TestCase
         $svc = new PurgeService();
         $ref = new \ReflectionClass($svc);
         $m = $ref->getMethod('collectContents');
-        $m->setAccessible(true);
 
         [$content, $scannedFiles] = $m->invoke($svc, ['/non/existent/path']);
         $this->assertEquals('', $content);

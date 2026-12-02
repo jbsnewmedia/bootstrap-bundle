@@ -11,10 +11,7 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\HttpKernel\KernelInterface;
 
-#[AsCommand(
-    name: 'bootstrap:init',
-    description: 'Scaffold Bootstrap SCSS entry files in assets/scss (creates bootstrap5-custom.scss and bootstrap5-custom-dark.scss)'
-)]
+#[AsCommand(name: 'bootstrap:init', description: 'Scaffold Bootstrap SCSS entry files in assets/scss (creates bootstrap5-custom.scss and bootstrap5-custom-dark.scss)', aliases: ['boostrap:init'])]
 class InitCommand extends Command
 {
     private readonly string $projectDir;
@@ -31,8 +28,6 @@ class InitCommand extends Command
             ->addOption('force', 'f', InputOption::VALUE_NONE, 'Overwrite files if they already exist')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what would be done without writing files')
         ;
-
-        $this->setAliases(['boostrap:init']);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

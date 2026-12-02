@@ -111,7 +111,6 @@ class CompileCommandEdgeCasesTest extends TestCase
 
         $ref = new \ReflectionClass($command);
         $method = $ref->getMethod('makePathRelative');
-        $method->setAccessible(true);
 
         $res = $method->invoke($command, '/outside/path.map');
         $this->assertEquals('/outside/path.map', $res);
